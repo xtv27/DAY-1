@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAY 1 - Концерт</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .fire-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+        }
+        
+        .fire {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: radial-gradient(ellipse at center, rgba(255, 80, 0, 0.7) 0%, rgba(255, 80, 0, 0.1) 40%, transparent 70%);
+            animation: fire-flicker 2s infinite alternate;
+        }
+        
+        .fire:nth-child(2) {
+            left: 10%;
+            width: 80%;
+            height: 150px;
+            animation-delay: 0.5s;
+            opacity: 0.7;
+        }
+        
+        .fire:nth-child(3) {
+            left: 20%;
+            width: 60%;
+            height: 120px;
+            animation-delay: 1s;
+            opacity: 0.5;
+        }
+        
+        @keyframes fire-flicker {
+            0%, 100% {
+                transform: scaleY(1) translateY(0);
+                background: radial-gradient(ellipse at center, rgba(255, 80, 0, 0.7) 0%, rgba(255, 80, 0, 0.1) 40%, transparent 70%);
+            }
+            50% {
+                transform: scaleY(1.1) translateY(-10px);
+                background: radial-gradient(ellipse at center, rgba(255, 120, 0, 0.8) 0%, rgba(255, 80, 0, 0.2) 40%, transparent 70%);
+            }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0 20px;
+            margin-bottom: 40px;
+        }
+        
+        .main-title {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ff5000;
+            text-shadow: 0 0 20px rgba(255, 80, 0, 0.8), 0 0 40px rgba(255, 80, 0, 0.4);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .fire-title {
+            display: inline-block;
+            animation: fire-text 1.5s infinite alternate;
+        }
+        
+        @keyframes fire-text {
+            0% {
+                text-shadow: 0 0 20px rgba(255, 80, 0, 0.8), 0 0 40px rgba(255, 80, 0, 0.4);
+            }
+            100% {
+                text-shadow: 0 0 25px rgba(255, 120, 0, 1), 0 0 50px rgba(255, 80, 0, 0.6), 0 0 60px rgba(255, 40, 0, 0.3);
+            }
+        }
+        
+        .subtitle {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+            align-items: flex-start;
+        }
+        
+        .image-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .poster {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+            border: 3px solid rgba(255, 80, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .poster:hover {
+            transform: scale(1.03);
+        }
+        
+        .info-section {
+            flex: 2;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .event-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ff5000;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            text-shadow: 0 0 10px rgba(255, 80, 0, 0.5);
+        }
+        
+        .event-description {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 80, 0, 0.3);
+        }
+        
+        .description-text {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .feature-item {
+            background: rgba(255, 80, 0, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, background 0.3s ease;
+            border: 1px solid rgba(255, 80, 0, 0.2);
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 80, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: #ff5000;
+            margin-bottom: 10px;
+        }
+        
+        .feature-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .event-details {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border-left: 5px solid #ff5000;
+        }
+        
+        .detail-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+        }
+        
+        .detail-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .detail-icon {
+            color: #ff5000;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .highlight {
+            color: #ff5000;
+            font-weight: 700;
+        }
+        
+        .countdown-section {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 80, 0, 0.3);
+            margin-top: 20px;
+        }
+        
+        .countdown-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+        
+        .timezone-info {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 15px;
+            background: rgba(255, 80, 0, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 0 auto 20px;
+            text-align: center;
+            display: block;
+            width: fit-content;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background: rgba(20, 20, 30, 0.9);
+            border-radius: 10px;
+            padding: 20px 15px;
+            min-width: 100px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 80, 0, 0.2);
+        }
+        
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ff5000;
+            text-shadow: 0 0 10px rgba(255, 80, 0, 0.5);
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-top: 10px;
+            color: #ccc;
+            letter-spacing: 1px;
+        }
+        
+        .current-time {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: #aaa;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .final-message {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ff5000;
+            text-transform: uppercase;
+            margin: 40px 0 20px;
+            padding: 20px;
+            border: 2px solid rgba(255, 80, 0, 0.5);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            text-shadow: 0 0 10px rgba(255, 80, 0, 0.3);
+        }
+        
+        .links-section {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+        
+        .links-title {
+            font-size: 1.2rem;
+            color: #ff5000;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .link-numbers {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .link-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            background: rgba(255, 80, 0, 0.2);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 80, 0, 0.5);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 80, 0, 0.3);
+            margin-top: 30px;
+            color: #888;
+            font-size: 1rem;
+        }
+        
+        .footer-note {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .image-section, .info-section {
+                max-width: 100%;
+            }
+            
+            .main-title {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.5rem;
+                letter-spacing: 3px;
+            }
+            
+            .event-title {
+                font-size: 2.2rem;
+            }
+            
+            .description-text {
+                font-size: 1.2rem;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+                padding: 12px 8px;
+            }
+            
+            .countdown-value {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fire-container">
+        <div class="fire"></div>
+        <div class="fire"></div>
+        <div class="fire"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1 class="main-title"><span class="fire-title">🔥 ВОЗВРАЩЕНИЕ DAY 1 🔥</span></h1>
+            <div class="subtitle">Мы возвращаемся. Громко. Жёстко. По-настоящему.</div>
+        </header>
+        
+        <main class="main-content">
+            <!-- Секция с изображением слева -->
+            <section class="image-section">
+                <img src="photo/post.png" alt="Концерт DAY 1" class="poster">
+            </section>
+            
+            <!-- Секция с информацией справа -->
+            <section class="info-section">
+                <h2 class="event-title">Концерт DAY 1</h2>
+                
+                <div class="event-description">
+                    <p class="description-text">Концерт DAY 1 — будь там, где начинается движение.</p>
+                    
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-text">Мини-квиз</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🍔</div>
+                            <div class="feature-text">Мини-фудкорт</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎭</div>
+                            <div class="feature-text">Шоу (секрет)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-details">
+                    <div class="detail-item">
+                        <div class="detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div><span class="highlight">ГСК 98 (Гараж 4)</span></div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div><span class="highlight">27 мая — 30 мая</span></div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon"><i class="fas fa-clock"></i></div>
+                        <div><span class="highlight">Начало в 15:00</span> (Хабаровское время GMT+10)</div>
+                    </div>
+                </div>
+                
+                <div class="countdown-section">
+                    <h3 class="countdown-title">ДО НАЧАЛА КОНЦЕРТА ОСТАЛОСЬ:</h3>
+                    <div class="timezone-info">
+                        <i class="fas fa-globe-asia"></i> Время указано для Хабаровска (GMT+10)
+                    </div>
+                    
+                    <div class="countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="days">00</div>
+                            <div class="countdown-label">Дней</div>
+                        </div>
+                        
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="hours">00</div>
+                            <div class="countdown-label">Часов</div>
+                        </div>
+                        
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="minutes">00</div>
+                            <div class="countdown-label">Минут</div>
+                        </div>
+                        
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="seconds">00</div>
+                            <div class="countdown-label">Секунд</div>
+                        </div>
+                    </div>
+                    
+                    <div class="current-time">
+                        Текущее время в Хабаровске: <span id="current-time">--:--:--</span>
+                    </div>
+                </div>
+                
+                <div class="final-message">
+                    Будь там, где начинается движение!
+                </div>
+                
+                <div class="links-section">
+                    <div>
+                        <div class="links-title">Ссылки</div>
+                        <div class="link-numbers">
+                            <div class="link-number">12</div>
+                            <div class="link-number">34</div>
+                            <div class="link-number">20</div>
+                            <div class="link-number">10</div>
+                            <div class="link-number">21</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <div class="footer-note">
+                <p>© 2026 Концерт DAY 1. Все права защищены. Организатор: ГСК 98. Концерт пройдет с 27 по 30 мая, начало в 15:00 по хабаровскому времени (GMT+10).</p>
+                <p style="margin-top: 10px;">Билеты можно приобрести на сайте ГСК 98.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Устанавливаем дату концерта (27 мая текущего года, 15:00 по Хабаровску GMT+10)
+        const concertDate = new Date(new Date().getFullYear(), 4, 27, 15, 0, 0);
+        
+        // Функция для обновления обратного отсчета
+        function updateCountdown() {
+            const now = new Date();
+            
+            // Получаем текущее время в GMT+10 (Хабаровск)
+            const offset = 10; // GMT+10
+            const nowUTC = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const nowHabarovsk = new Date(nowUTC + (3600000 * offset));
+            
+            // Разница между датой концерта и текущим временем в Хабаровске
+            let diff = concertDate.getTime() - nowHabarovsk.getTime();
+            
+            // Если концерт уже прошел, показываем 0
+            if (diff < 0) {
+                diff = 0;
+            }
+            
+            // Рассчитываем дни, часы, минуты и секунды
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            // Обновляем значения на странице
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            // Обновляем текущее время в Хабаровске
+            const timeString = nowHabarovsk.toLocaleTimeString('ru-RU', { 
+                timeZone: 'Asia/Vladivostok',
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+        
+        // Запускаем обновление каждую секунду
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Добавляем эффект "искр" для огня
+        document.addEventListener('DOMContentLoaded', function() {
+            const fireContainer = document.querySelector('.fire-container');
+            
+            // Создаем случайные искры
+            function createSpark() {
+                const spark = document.createElement('div');
+                spark.style.position = 'absolute';
+                spark.style.width = Math.random() * 6 + 2 + 'px';
+                spark.style.height = spark.style.width;
+                spark.style.backgroundColor = `rgb(255, ${Math.random() * 100 + 80}, 0)`;
+                spark.style.borderRadius = '50%';
+                spark.style.bottom = '0';
+                spark.style.left = Math.random() * 100 + '%';
+                spark.style.boxShadow = `0 0 ${Math.random() * 10 + 5}px rgb(255, ${Math.random() * 100 + 100}, 0)`;
+                spark.style.opacity = '0.8';
+                
+                fireContainer.appendChild(spark);
+                
+                // Анимация искры
+                const animation = spark.animate([
+                    { bottom: '0', opacity: 0.8, transform: 'scale(1)' },
+                    { bottom: Math.random() * 30 + 20 + '%', opacity: 0.5, transform: 'scale(0.8)' },
+                    { bottom: Math.random() * 40 + 40 + '%', opacity: 0.2, transform: 'scale(0.5)' },
+                    { bottom: Math.random() * 50 + 60 + '%', opacity: 0, transform: 'scale(0.2)' }
+                ], {
+                    duration: Math.random() * 2000 + 1000,
+                    easing: 'cubic-bezier(0.2, 0, 0.8, 1)'
+                });
+                
+                // Удаляем искру после анимации
+                animation.onfinish = () => {
+                    spark.remove();
+                };
+            }
+            
+            // Создаем искры каждые 100-300 мс
+            setInterval(createSpark, Math.random() * 200 + 100);
+        });
+    </script>
+</body>
+</html>
