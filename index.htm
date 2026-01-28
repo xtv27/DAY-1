@@ -21,6 +21,7 @@
             position: relative;
         }
         
+        /* Анимированный огонь */
         .fire-container {
             position: fixed;
             top: 0;
@@ -65,6 +66,45 @@
             50% {
                 transform: scaleY(1.1) translateY(-10px);
                 background: radial-gradient(ellipse at center, rgba(255, 120, 0, 0.8) 0%, rgba(255, 80, 0, 0.2) 40%, transparent 70%);
+            }
+        }
+        
+        /* Искусственный дождь */
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.4;
+        }
+        
+        .rain-drop {
+            position: absolute;
+            top: -50px;
+            width: 2px;
+            height: 30px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 150, 255, 0.8), rgba(100, 200, 255, 0.9));
+            border-radius: 0 0 5px 5px;
+            animation: rain-fall linear infinite;
+        }
+        
+        @keyframes rain-fall {
+            0% {
+                transform: translateY(-50px) rotate(10deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(10deg);
+                opacity: 0;
             }
         }
         
@@ -214,6 +254,16 @@
         .feature-text {
             font-size: 1.1rem;
             font-weight: 600;
+        }
+        
+        /* Новый элемент: Искусственный дождь в списке */
+        .rain-feature {
+            background: rgba(0, 100, 255, 0.1);
+            border: 1px solid rgba(0, 150, 255, 0.3);
+        }
+        
+        .rain-feature .feature-icon {
+            color: #00aaff;
         }
         
         .event-details {
@@ -444,6 +494,13 @@
             }
         }
         
+        /* Разделительная линия */
+        .separator {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff5000, transparent);
+            margin: 25px 0;
+        }
+        
         footer {
             text-align: center;
             padding: 30px 0;
@@ -540,15 +597,19 @@
     </style>
 </head>
 <body>
+    <!-- Анимированный огонь -->
     <div class="fire-container">
         <div class="fire"></div>
         <div class="fire"></div>
         <div class="fire"></div>
     </div>
     
+    <!-- Искусственный дождь -->
+    <div class="rain-container" id="rainContainer"></div>
+    
     <div class="container">
         <header>
-            <h1 class="main-title"><span class="fire-title">🔥 ВОЗВРАЩЕНИЕ DAY 1 🔥</span></h1>
+            <h1 class="main-title"><span class="fire-title">🔥 BOЗBРАЩЕНИЕ DAY 1 🔥</span></h1>
             <div class="subtitle">Мы возвращаемся. Громко. Жёстко. По-настоящему.</div>
         </header>
         
@@ -560,26 +621,52 @@
             
             <!-- Секция с информацией справа -->
             <section class="info-section">
-                <h2 class="event-title">Концерт DAY 1</h2>
+                <h2 class="event-title">ГСК 98 (Гараж 4)</h2>
                 
                 <div class="event-description">
-                    <p class="description-text">Концерт DAY 1 — будь там, где начинается движение.</p>
+                    <div class="detail-item">
+                        <div class="detail-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div>27 МАЯ – 30 МАЯ</div>
+                    </div>
                     
-                    <div class="features">
-                        <div class="feature-item">
-                            <div class="feature-icon">⚡</div>
-                            <div class="feature-text">Мини-квиз</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">🍔</div>
-                            <div class="feature-text">Мини-фудкорт</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">🎭</div>
-                            <div class="feature-text">Шоу (секрет)</div>
-                        </div>
+                    <div class="detail-item">
+                        <div class="detail-icon"><i class="fas fa-clock"></i></div>
+                        <div>В 15:00</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon"><i class="fas fa-music"></i></div>
+                        <div><span class="highlight">КОНЦЕРТ DAY 1</span></div>
                     </div>
                 </div>
+                
+                <!-- Разделитель -->
+                <div class="separator"></div>
+                
+                <p class="description-text">Концерт DAY 1 — будь там, где начинается движение.</p>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">Мини-квиз</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🍔</div>
+                        <div class="feature-text">Мини-фудкорт</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎭</div>
+                        <div class="feature-text">Шоу (секрет)</div>
+                    </div>
+                    <!-- Новый элемент: Искусственный дождь -->
+                    <div class="feature-item rain-feature">
+                        <div class="feature-icon">🌧️</div>
+                        <div class="feature-text">Искусственный дождь</div>
+                    </div>
+                </div>
+                
+                <!-- Разделитель -->
+                <div class="separator"></div>
                 
                 <div class="event-details">
                     <div class="detail-item">
@@ -635,6 +722,14 @@
                     Будь там, где начинается движение!
                 </div>
                 
+                <!-- Кнопка БИЛЕТЫ -->
+                <div class="ticket-button-container">
+                    <a href="https://xtv27.github.io/-98-/" class="ticket-button" target="_blank">
+                        <i class="fas fa-ticket-alt ticket-icon"></i>
+                        БИЛЕТЫ
+                    </a>
+                </div>
+                
                 <div class="links-section">
                     <div>
                         <div class="links-title">Ссылки</div>
@@ -646,14 +741,6 @@
                             <div class="link-number">21</div>
                         </div>
                     </div>
-                </div>
-                
-                <!-- Кнопка БИЛЕТЫ -->
-                <div class="ticket-button-container">
-                    <a href="https://xtv27.github.io/-98-/" class="ticket-button" target="_blank">
-                        <i class="fas fa-ticket-alt ticket-icon"></i>
-                        БИЛЕТЫ
-                    </a>
                 </div>
             </section>
         </main>
@@ -717,6 +804,7 @@
         // Добавляем эффект "искр" для огня
         document.addEventListener('DOMContentLoaded', function() {
             const fireContainer = document.querySelector('.fire-container');
+            const rainContainer = document.getElementById('rainContainer');
             
             // Создаем случайные искры
             function createSpark() {
@@ -750,8 +838,36 @@
                 };
             }
             
+            // Создаем капли дождя
+            function createRainDrop() {
+                const rainDrop = document.createElement('div');
+                rainDrop.className = 'rain-drop';
+                rainDrop.style.left = Math.random() * 100 + '%';
+                rainDrop.style.animationDuration = (Math.random() * 1 + 1) + 's';
+                rainDrop.style.animationDelay = Math.random() * 2 + 's';
+                rainDrop.style.height = Math.random() * 20 + 20 + 'px';
+                rainDrop.style.width = Math.random() * 2 + 1 + 'px';
+                
+                rainContainer.appendChild(rainDrop);
+                
+                // Удаляем каплю после анимации
+                setTimeout(() => {
+                    if (rainDrop.parentNode === rainContainer) {
+                        rainContainer.removeChild(rainDrop);
+                    }
+                }, 3000);
+            }
+            
             // Создаем искры каждые 100-300 мс
             setInterval(createSpark, Math.random() * 200 + 100);
+            
+            // Создаем капли дождя
+            for (let i = 0; i < 50; i++) {
+                createRainDrop();
+            }
+            
+            // Продолжаем создавать капли дождя
+            setInterval(createRainDrop, 100);
         });
     </script>
 </body>
